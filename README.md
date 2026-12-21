@@ -58,3 +58,7 @@ Follow these steps to set up a new machine for me: first the section for its sys
    2. Merge its `~/.ssh/config` and `~/.ssh/known_hosts` into the ones here, without losing local entries. Keep them out of this repo.
    3. From that machine, add the public key to every host in its `~/.ssh/config`: copy the key there as `~/new-machine.pub`, run `ssh-copy-id -f -i ~/new-machine.pub <host>` for each host this machine cannot log in to yet, then delete `~/new-machine.pub`. Skip patterns such as `Host *` and services such as GitHub. Change nothing else on the hosts.
    4. Check each host from here with `ssh -o BatchMode=yes <host> true`, and tell me which ones fail.
+5. Ask me: "Do you want to access protected VPN resources from this machine?" If yes, set up Firefox to reach them through my SOCKS5 proxy, which is already running:
+   1. Ask me for the proxy server's address, then get the list of protected resources from that server. Keep both out of this repo.
+   2. Make Firefox use the proxy for those resources only. Everything else must connect directly.
+   3. Check in Firefox that a protected page and a normal page both open.
