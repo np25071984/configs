@@ -7,3 +7,4 @@ Common settings I use across all my machines. Paths mirror the home directory, s
 - `.gitconfig`: Git
 - `.vimrc`: Vim
 - `.claude/CLAUDE.md`: global Claude Code instructions
+- `macos.sh`: macOS preferences; run it once on a new Mac instead of copying it
