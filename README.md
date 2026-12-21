@@ -12,7 +12,9 @@ Common settings I use across all my machines. Paths mirror the home directory, s
 
 ## Instructions for AI agents
 
-Follow these steps to set up a new Mac for me. If a step needs my password, a permission or a click you cannot make, ask me to do it. At the end, list anything you skipped.
+Follow these steps to set up a new machine for me: first the section for its system, then "Both systems". Clone this repo to `~/Code/configs` as soon as `~/Code` exists. If a step needs my password, a permission or a click you cannot make, ask me to do it. At the end, list anything you skipped.
+
+### macOS
 
 1. Set up `~/Code`, where all my projects live. It is a link to a separate volume with case-sensitive file names. Skip this if it already exists, and never erase or repartition a disk for it.
    ```sh
@@ -30,7 +32,7 @@ Follow these steps to set up a new Mac for me. If a step needs my password, a pe
    brew install colima docker docker-buildx docker-compose gh git go python@3.12 tig tmux
    ```
 4. Start Scope and Lidless now and at every login: `brew services start scope` and `brew services start lidless`. Then ask me to allow Scope in System Settings > Privacy & Security > Accessibility.
-5. Put the config files from this repo in place and run `macos.sh`, as described above.
+5. Run `macos.sh`.
 6. In Terminal > Settings > Profiles, make "Clear Dark" the default and change only these: font SF Mono 18, window title "Terminal", "Use Option as Meta key" on, "Audible bell" off.
 7. Create desktops in Mission Control until there are 3 Spaces. `macos.sh` already stops macOS from rearranging them.
 8. Set up the widgets in Notification Center, in this order, and remove any others:
@@ -39,3 +41,20 @@ Follow these steps to set up a new Mac for me. If a step needs my password, a pe
    - Weather: medium, My Location
    - World Clock: medium, with San Francisco, Moscow, Novokuznetsk and Sydney
    - Stocks, watchlist: medium, My Symbols
+
+### Linux
+
+1. Create `~/Code` as a normal folder, where all my projects live.
+2. Use the distribution's own package manager. Claude Code is the exception: I install it myself beforehand.
+3. Install `gh`, `git`, `tig`, `tmux` and `vim`, plus a clipboard tool for tmux: `wl-clipboard` on Wayland or `xclip` on X11.
+
+### Both systems
+
+1. Put the config files for this system in place, as described at the top.
+2. If I am not signed in to GitHub, ask me to run `gh auth login`, then run `gh auth setup-git`.
+3. If `~/.ssh/id_ed25519` does not exist, ask me to run `ssh-keygen -t ed25519` and choose a passphrase. Every machine has its own key: never overwrite one, and never copy a private key between machines.
+4. Give this machine access to all my other hosts, through a machine that is already set up:
+   1. Ask me to run `ssh-copy-id <user>@<machine>` for any machine that is already set up, then connect to that machine.
+   2. Merge its `~/.ssh/config` and `~/.ssh/known_hosts` into the ones here, without losing local entries. Keep them out of this repo.
+   3. From that machine, add the public key to every host in its `~/.ssh/config`: copy the key there as `~/new-machine.pub`, run `ssh-copy-id -f -i ~/new-machine.pub <host>` for each host this machine cannot log in to yet, then delete `~/new-machine.pub`. Skip patterns such as `Host *` and services such as GitHub. Change nothing else on the hosts.
+   4. Check each host from here with `ssh -o BatchMode=yes <host> true`, and tell me which ones fail.
