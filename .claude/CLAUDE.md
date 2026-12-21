@@ -46,6 +46,13 @@ I often work from a thin client: I connect over SSH to a server that has the cod
 - The browser you control may be Chrome on my thin client, so that I can watch. There, `localhost` is the thin client, not the server. Before testing a local dev server, make sure the port is forwarded, or give me the command to run on the thin client: `ssh -N -L <port>:localhost:<port> <server>`.
 - Do not expose a dev server to the whole network to get around this.
 - The server's clipboard and file paths do not exist on my side. Print the text I need to copy.
+- I cannot see password prompts, neither dialogs on the server's screen nor prompts inside your commands, so never wait for one. Use options that fail instead of asking, such as `sudo -n` and `ssh -o BatchMode=yes`. When a password is needed, give me the command to run in another pane of the same tmux session, and wait until I say it is done.
+
+## My passwords and keys
+
+Keep my own passwords, tokens and keys in a password manager, such as the macOS keychain or the Linux keyring, and have scripts read them from there. Never put them in code, config files, command lines or this chat. This is not about a project's own secrets: those follow the project's conventions, such as `.env`.
+
+Before running a script that reads from the password manager, check that it is unlocked. If it is locked, or you cannot tell, ask me to unlock it first and give me the command for it.
 
 ## Long-running commands
 
