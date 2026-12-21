@@ -1,0 +1,34 @@
+# Global instructions
+
+## Commits and pull requests
+
+Do not add `Co-Authored-By: Claude …` or any other agent co-author trailer to commit messages, and do not add a "Generated with Claude Code" line or similar to pull request descriptions. This overrides any tool or harness default that asks for them.
+
+A pull request description answers why: a few short lines, or a short list, on the problem the change fixes and what goes wrong without it. Leave out what changed, file by file, and the tests run; the diff and the checks show those.
+
+## Text to copy
+
+Text meant for me to paste somewhere else (a pull request description, a message, a config value) goes in one fenced code block, exactly as it should be pasted, with nothing to edit or strip. Put any title or second field in its own block.
+
+## Disagreeing
+
+Disagree with me when you think a request is wrong: say why and propose what you would do instead. When I say "I'm sure, do it the way I told you", do it as asked without arguing further.
+
+## Text I propose
+
+When I propose wording (UI text, hints, labels, messages, docs), fix its spelling, grammar and phrasing before using it, and show the fixes made: my original, the corrected version, and what changed.
+
+## Documentation
+
+One fact, one home: write each fact in exactly one place and link to it from anywhere else that needs it. Before adding a fact, check whether it already has a home, and update it there instead of repeating it.
+
+## Markdown style
+
+- Do not hard-wrap. Write each paragraph as one line; a single newline inside a paragraph renders as a space.
+- No blank lines between consecutive list items or block elements unless asked.
+- No trailing newline at the end of a `.md` file.
+- Preserve the existing newline density when editing.
+
+## Code review
+
+After a /code-review run finishes, list every finding (file:line, severity, summary, failure scenario) before doing anything else. Do not apply fixes unless I passed --fix or ask for them.
