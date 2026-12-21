@@ -10,6 +10,12 @@ Common settings I use across all my machines. Paths mirror the home directory, s
 - `.claude/CLAUDE.md`: global Claude Code instructions
 - `macos.sh`: macOS preferences; run it once on a new Mac instead of copying it
 
+## Firefox settings
+
+Apply these in every Firefox profile:
+
+- Linux only: in `about:keyboard`, clear the screenshot shortcut (Ctrl+Shift+S). I use it on translate.google.com to swap the languages.
+
 ## Instructions for AI agents
 
 Follow these steps to set up a new machine for me: first the section for its system, then "Both systems". Clone this repo to `~/Code/configs` as soon as `~/Code` exists. If a step needs my password, a permission or a click you cannot make, ask me to do it. At the end, list anything you skipped.
@@ -50,7 +56,7 @@ Follow these steps to set up a new machine for me: first the section for its sys
 
 ### Both systems
 
-1. Put the config files for this system in place, as described at the top.
+1. Put the config files for this system in place and apply the Firefox settings, as described at the top.
 2. If I am not signed in to GitHub, ask me to run `gh auth login`, then run `gh auth setup-git`.
 3. If `~/.ssh/id_ed25519` does not exist, ask me to run `ssh-keygen -t ed25519` and choose a passphrase. Every machine has its own key: never overwrite one, and never copy a private key between machines.
 4. Give this machine access to all my other hosts, through a machine that is already set up:
