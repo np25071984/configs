@@ -29,6 +29,15 @@ One fact, one home: write each fact in exactly one place and link to it from any
 - No trailing newline at the end of a `.md` file.
 - Preserve the existing newline density when editing.
 
+## Long-running commands
+
+Keep the machine awake only while a long command runs. Prefix builds, test suites and other commands that take several minutes, so that sleep does not kill them; short commands need nothing.
+
+- macOS: `caffeinate -i <command>`, never with `-d` or `-u`, which keep the screen on.
+- Linux with systemd: `systemd-inhibit --what=idle:sleep <command>`. If it is missing or refused, run the command without it.
+
+Never start either one on its own, in the background or with a timeout, because it can outlive the work. If you notice a stray one, tell me; Claude Code's own short `caffeinate -i -t 300` is fine.
+
 ## Code review
 
 After a /code-review run finishes, list every finding (file:line, severity, summary, failure scenario) before doing anything else. Do not apply fixes unless I passed --fix or ask for them.
