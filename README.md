@@ -56,7 +56,7 @@ Follow these steps to set up a new machine for me: first the section for its sys
 
 ### Both systems
 
-1. Put the config files for this system in place and apply the Firefox settings, as described at the top.
+1. Put the config files for this system in place, as described at the top.
 2. If I am not signed in to GitHub, ask me to run `gh auth login`, then run `gh auth setup-git`.
 3. If `~/.ssh/id_ed25519` does not exist, ask me to run `ssh-keygen -t ed25519` and choose a passphrase. Every machine has its own key: never overwrite one, and never copy a private key between machines.
 4. Give this machine access to all my other hosts, through a machine that is already set up:
@@ -64,11 +64,16 @@ Follow these steps to set up a new machine for me: first the section for its sys
    2. Merge its `~/.ssh/config` and `~/.ssh/known_hosts` into the ones here, without losing local entries. Keep them out of this repo.
    3. From that machine, add the public key to every host in its `~/.ssh/config`: copy the key there as `~/new-machine.pub`, run `ssh-copy-id -f -i ~/new-machine.pub <host>` for each host this machine cannot log in to yet, then delete `~/new-machine.pub`. Skip patterns such as `Host *` and services such as GitHub. Change nothing else on the hosts.
    4. Check each host from here with `ssh -o BatchMode=yes <host> true`, and tell me which ones fail.
-5. Ask me: "Do you want to access protected VPN resources from this machine?" If yes, set up Firefox to reach them through my SOCKS5 proxy, which is already running:
+5. Prepare my Firefox profiles, so that I only have to sign in:
+   1. On a machine that is already set up, read each profile's name, icon and theme, and the settings I changed. Keep the names out of this repo.
+   2. Create the same profiles here from the Firefox profile menu, then close Firefox and apply those settings and the "Firefox settings" above.
+   3. Never copy whole profile folders, cookies, saved passwords, history, sessions, site data or cache.
+   4. Open each profile and ask me to sign in to Firefox Sync, which brings my add-ons, bookmarks and passwords.
+6. Ask me: "Do you want to access protected VPN resources from this machine?" If yes, set up Firefox to reach them through my SOCKS5 proxy, which is already running:
    1. Ask me for the proxy server's address, then get the list of protected resources from that server. Keep both out of this repo.
    2. Make Firefox use the proxy for those resources only. Everything else must connect directly.
    3. Check in Firefox that a protected page and a normal page both open.
-6. Ask me: "Do you want to let Claude use a browser on this machine?" If yes, set up Google Chrome for it:
+7. Ask me: "Do you want to let Claude use a browser on this machine?" If yes, set up Google Chrome for it:
    1. Install Google Chrome.
    2. Ask me to install the Claude in Chrome extension from https://claude.ai/chrome and sign in.
-   3. Ask me: "Do you want to access protected VPN resources from Chrome too?" If yes, follow step 5 for Chrome. Chrome uses the system proxy settings, so tell me first if changing them affects other apps.
+   3. Ask me: "Do you want to access protected VPN resources from Chrome too?" If yes, follow step 6 for Chrome. Chrome uses the system proxy settings, so tell me first if changing them affects other apps.
