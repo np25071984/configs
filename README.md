@@ -6,6 +6,7 @@ Common settings I use across all my machines. Paths mirror the home directory, s
 - `.zshrc`: Zsh prompt, on macOS
 - `.gitconfig`: Git
 - `.vimrc`: Vim
+- `.tmux.conf`: tmux, on macOS (it copies through `pbcopy`)
 - `.claude/CLAUDE.md`: global Claude Code instructions
 - `macos.sh`: macOS preferences; run it once on a new Mac instead of copying it
 
@@ -30,8 +31,9 @@ Follow these steps to set up a new Mac for me. If a step needs my password, a pe
    ```
 4. Start Scope and Lidless now and at every login: `brew services start scope` and `brew services start lidless`. Then ask me to allow Scope in System Settings > Privacy & Security > Accessibility.
 5. Put the config files from this repo in place and run `macos.sh`, as described above.
-6. Create desktops in Mission Control until there are 3 Spaces. `macos.sh` already stops macOS from rearranging them.
-7. Set up the widgets in Notification Center, in this order, and remove any others:
+6. In Terminal > Settings > Profiles, make "Clear Dark" the default and change only these: font SF Mono 18, window title "Terminal", "Use Option as Meta key" on, "Audible bell" off.
+7. Create desktops in Mission Control until there are 3 Spaces. `macos.sh` already stops macOS from rearranging them.
+8. Set up the widgets in Notification Center, in this order, and remove any others:
    - Calendar, Month: small
    - Calendar, Up Next: small, default settings
    - Weather: medium, My Location
