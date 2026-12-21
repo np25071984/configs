@@ -13,8 +13,14 @@ Common settings I use across all my machines. Paths mirror the home directory, s
 
 Follow these steps to set up a new Mac for me. If a step needs my password, a permission or a click you cannot make, ask me to do it. At the end, list anything you skipped.
 
-1. Use Homebrew as the only package manager. Install it first if it is missing. The one exception is Claude Code, which I install myself beforehand.
-2. Install the apps and tools:
+1. Set up `~/Code`, where all my projects live. It is a link to a separate volume with case-sensitive file names. Skip this if it already exists, and never erase or repartition a disk for it.
+   ```sh
+   container=$(diskutil info / | awk '/APFS Container:|Part of Whole:/ {print $NF; exit}')
+   diskutil apfs addVolume "$container" "Case-sensitive APFS" Code
+   ln -s /Volumes/Code ~/Code
+   ```
+2. Use Homebrew as the only package manager. Install it first if it is missing. The one exception is Claude Code, which I install myself beforehand.
+3. Install the apps and tools:
    ```sh
    brew tap np25071984/scope https://github.com/np25071984/Scope
    brew tap np25071984/lidless https://github.com/np25071984/lidless
@@ -22,10 +28,10 @@ Follow these steps to set up a new Mac for me. If a step needs my password, a pe
    brew install np25071984/scope/scope np25071984/lidless/lidless
    brew install colima docker docker-buildx docker-compose gh git go python@3.12 tig tmux
    ```
-3. Start Scope and Lidless now and at every login: `brew services start scope` and `brew services start lidless`. Then ask me to allow Scope in System Settings > Privacy & Security > Accessibility.
-4. Put the config files from this repo in place and run `macos.sh`, as described above.
-5. Create desktops in Mission Control until there are 3 Spaces. `macos.sh` already stops macOS from rearranging them.
-6. Set up the widgets in Notification Center, in this order, and remove any others:
+4. Start Scope and Lidless now and at every login: `brew services start scope` and `brew services start lidless`. Then ask me to allow Scope in System Settings > Privacy & Security > Accessibility.
+5. Put the config files from this repo in place and run `macos.sh`, as described above.
+6. Create desktops in Mission Control until there are 3 Spaces. `macos.sh` already stops macOS from rearranging them.
+7. Set up the widgets in Notification Center, in this order, and remove any others:
    - Calendar, Month: small
    - Calendar, Up Next: small, default settings
    - Weather: medium, My Location
