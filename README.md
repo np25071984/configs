@@ -6,7 +6,7 @@ Common settings I use across all my machines. Paths mirror the home directory, s
 - `.zshrc`: Zsh prompt, on macOS
 - `.gitconfig`: Git
 - `.vimrc`: Vim
-- `.tmux.conf`: tmux, on macOS (it copies through `pbcopy`)
+- `.tmux.conf`: tmux
 - `.claude/CLAUDE.md`: global Claude Code instructions
 - `macos.sh`: macOS preferences; run it once on a new Mac instead of copying it
 
