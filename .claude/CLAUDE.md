@@ -56,6 +56,8 @@ Before running a script that reads from the password manager, check that it is u
 
 ## Long-running commands
 
+This applies to local sessions only. In a remote session (see "Remote sessions"), skip it: the server never sleeps.
+
 Keep the machine awake only while a long command runs. Prefix builds, test suites and other commands that take several minutes, so that sleep does not kill them; short commands need nothing.
 
 - macOS: `caffeinate -i <command>`, never with `-d` or `-u`, which keep the screen on.
