@@ -77,3 +77,4 @@ Follow these steps to set up a new machine for me: first the section for its sys
    1. Install Google Chrome.
    2. Ask me to install the Claude in Chrome extension from https://claude.ai/chrome and sign in.
    3. Ask me: "Do you want to access protected VPN resources from Chrome too?" If yes, follow step 6 for Chrome. Chrome uses the system proxy settings, so tell me first if changing them affects other apps.
+8. Set up Docker for local experiments, with Compose and Buildx: through Colima on macOS, and Docker Engine directly on Linux. Check that `docker run --rm hello-world` and `docker compose version` both work.
