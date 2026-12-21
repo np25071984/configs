@@ -27,7 +27,7 @@ Follow these steps to set up a new machine for me: first the section for its sys
    ```sh
    brew tap np25071984/scope https://github.com/np25071984/Scope
    brew tap np25071984/lidless https://github.com/np25071984/lidless
-   brew install --cask firefox google-chrome maccy telegram visual-studio-code
+   brew install --cask firefox maccy telegram visual-studio-code
    brew install np25071984/scope/scope np25071984/lidless/lidless
    brew install colima docker docker-buildx docker-compose gh git go python@3.12 tig tmux
    ```
@@ -62,3 +62,7 @@ Follow these steps to set up a new machine for me: first the section for its sys
    1. Ask me for the proxy server's address, then get the list of protected resources from that server. Keep both out of this repo.
    2. Make Firefox use the proxy for those resources only. Everything else must connect directly.
    3. Check in Firefox that a protected page and a normal page both open.
+6. Ask me: "Do you want to let Claude use a browser on this machine?" If yes, set up Google Chrome for it:
+   1. Install Google Chrome.
+   2. Ask me to install the Claude in Chrome extension from https://claude.ai/chrome and sign in.
+   3. Ask me: "Do you want to access protected VPN resources from Chrome too?" If yes, follow step 5 for Chrome. Chrome uses the system proxy settings, so tell me first if changing them affects other apps.
