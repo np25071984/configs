@@ -29,6 +29,15 @@ One fact, one home: write each fact in exactly one place and link to it from any
 - No trailing newline at the end of a `.md` file.
 - Preserve the existing newline density when editing.
 
+## Shared settings
+
+I use the same settings on all my machines. They live in https://github.com/np25071984/configs, normally cloned to `~/Code/configs`; its README says what each file is and how to install it.
+
+- When you permanently change a setting on one machine (this file, a shell, Git, Vim or macOS setting, an installed app or tool), make the same change in that repo and commit it. Ask me before pushing.
+- Leave out temporary changes, settings that only make sense on one machine or for one project, and defaults.
+- The repo is public: never add secrets, private hosts or work details.
+- Sync a machine from the repo only when I ask. Pull, show me what differs from the live settings, then apply it without losing local-only settings.
+
 ## Long-running commands
 
 Keep the machine awake only while a long command runs. Prefix builds, test suites and other commands that take several minutes, so that sleep does not kill them; short commands need nothing.
