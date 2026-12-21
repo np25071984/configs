@@ -35,7 +35,7 @@ Follow these steps to set up a new machine for me: first the section for its sys
    brew tap np25071984/lidless https://github.com/np25071984/lidless
    brew install --cask firefox maccy telegram visual-studio-code
    brew install np25071984/scope/scope np25071984/lidless/lidless
-   brew install colima docker docker-buildx docker-compose gh git go python@3.12 tig tmux
+   brew install colima docker docker-buildx docker-compose gh git python@3.12 tig tmux
    ```
 4. Start Scope and Lidless now and at every login: `brew services start scope` and `brew services start lidless`. Then ask me to allow Scope in System Settings > Privacy & Security > Accessibility.
 5. Run `macos.sh`.
