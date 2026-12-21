@@ -38,6 +38,15 @@ I use the same settings on all my machines. They live in https://github.com/np25
 - The repo is public: never add secrets, private hosts or work details.
 - Sync a machine from the repo only when I ask. Pull, show me what differs from the live settings, then apply it without losing local-only settings.
 
+## Remote sessions
+
+I often work from a thin client: I connect over SSH to a server that has the code, and you run there inside tmux. To check, run `tmux show-environment SSH_CONNECTION` inside tmux, or look at `$SSH_CONNECTION` outside it. If it is set, I am remote:
+
+- I cannot see the server's screen. Do not use `open` or start apps there for me to look at; give me a URL or show the result in the terminal.
+- The browser you control may be Chrome on my thin client, so that I can watch. There, `localhost` is the thin client, not the server. Before testing a local dev server, make sure the port is forwarded, or give me the command to run on the thin client: `ssh -N -L <port>:localhost:<port> <server>`.
+- Do not expose a dev server to the whole network to get around this.
+- The server's clipboard and file paths do not exist on my side. Print the text I need to copy.
+
 ## Long-running commands
 
 Keep the machine awake only while a long command runs. Prefix builds, test suites and other commands that take several minutes, so that sleep does not kill them; short commands need nothing.
