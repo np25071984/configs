@@ -6,13 +6,14 @@
 input=$(cat)
 
 # The account comes from the active config dir (CLAUDE_CONFIG_DIR when set, else ~/.claude.json).
-# Only the email's domain name is shown (gmail, for example), never the address.
+# The email is read at runtime, so none is written in this script.
 cfg="${CLAUDE_CONFIG_DIR:-$HOME}/.claude.json"
-account=$(jq -r '.oauthAccount.emailAddress // empty | split("@") | last | split(".") | first' "$cfg" 2>/dev/null)
+account=$(jq -r '.oauthAccount.emailAddress // empty' "$cfg" 2>/dev/null)
 account=${account:-no-account}
 
 # A distinct color for work and private accounts, so sessions are easy to tell apart
-case "$account" in
+domain=${account##*@}
+case "${domain%%.*}" in
   gmail|googlemail|icloud|outlook|hotmail|proton|protonmail|no-account)
      acct_color='\033[1;97;45m' ;;  # white on magenta = private
   *) acct_color='\033[1;97;44m' ;;  # white on blue = work
