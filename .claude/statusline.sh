@@ -1,22 +1,22 @@
 #!/bin/bash
 # Claude Code status line, two lines, on macOS and Linux:
 #   user@host path (branch*), like the shell prompt; * when tracked files have uncommitted changes
-#   plan | model | context tokens | session tokens | rate limits | cost
+#   account | model | context tokens | session tokens | rate limits | cost
 # Needs jq.
 input=$(cat)
 
-# The plan comes from the active config dir (CLAUDE_CONFIG_DIR when set, else ~/.claude.json).
-# It shows the plan type, never the email address.
+# The account comes from the active config dir (CLAUDE_CONFIG_DIR when set, else ~/.claude.json).
+# Only the email's domain name is shown (gmail, for example), never the address.
 cfg="${CLAUDE_CONFIG_DIR:-$HOME}/.claude.json"
-org_type=$(jq -r '.oauthAccount.organizationType // empty' "$cfg" 2>/dev/null)
+account=$(jq -r '.oauthAccount.emailAddress // empty | split("@") | last | split(".") | first' "$cfg" 2>/dev/null)
+account=${account:-no-account}
 
-# A distinct color for work and private plans, so sessions are easy to tell apart
-case "$org_type" in
-  claude_team|claude_enterprise) acct_color='\033[1;97;44m' ;;  # white on blue = work
-  *)                             acct_color='\033[1;97;45m' ;;  # white on magenta = private
+# A distinct color for work and private accounts, so sessions are easy to tell apart
+case "$account" in
+  gmail|googlemail|icloud|outlook|hotmail|proton|protonmail|no-account)
+     acct_color='\033[1;97;45m' ;;  # white on magenta = private
+  *) acct_color='\033[1;97;44m' ;;  # white on blue = work
 esac
-plan=${org_type#claude_}
-plan=${plan:-api}
 reset='\033[0m'; dim='\033[2m'
 
 fmt() { # 123456 -> 123.5k
@@ -57,7 +57,7 @@ if   [ "$pct_int" -ge 80 ]; then ctx_color='\033[31m'
 elif [ "$pct_int" -ge 50 ]; then ctx_color='\033[33m'
 else ctx_color='\033[32m'; fi
 
-out="${acct_color} ${plan} ${reset} ${model}"
+out="${acct_color} ${account} ${reset} ${model}"
 out+=" ${dim}|${reset} ctx ${ctx_color}$(fmt "$ctx_used")/$(fmt "$ctx_size") (${pct_int}%)${reset}"
 out+=" ${dim}|${reset} session ↑$(fmt "$tot_in") ↓$(fmt "$tot_out")"
 [ -n "$rl5" ] && out+=" ${dim}|${reset} 5h ${rl5%.*}%"
