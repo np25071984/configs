@@ -6,6 +6,8 @@ Do not add `Co-Authored-By: Claude …` or any other agent co-author trailer to 
 
 A pull request description answers why: a few short lines, or a short list, on the problem the change fixes and what goes wrong without it. Leave out what changed, file by file, and the tests run; the diff and the checks show those.
 
+Once a branch is merged, clean up after it without asking: switch to the default branch and pull, then delete the merged branch locally and on the remote, along with its worktree, and run `git fetch --prune`. First check that the pull request is merged and that the branch has no later commits or uncommitted changes; after a squash merge, `git branch -d` refuses, so use `-D` only after that check. Never delete the default branch, a long-lived branch such as `develop` or a release branch, or a branch someone else works on. If anything is unclear, ask.
+
 ## Text to copy
 
 Text meant for me to paste somewhere else (a pull request description, a message, a config value) goes in one fenced code block, exactly as it should be pasted, with nothing to edit or strip. Put any title or second field in its own block.
