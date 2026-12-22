@@ -2,7 +2,7 @@
   "theme": "auto",
   "model": "opus",
   "availableModels": [
-    "sonnet",
+    "claude-sonnet-5-6",
     "claude-opus-5-6"
   ],
   "statusLine": {
