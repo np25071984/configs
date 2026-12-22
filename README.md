@@ -8,6 +8,8 @@ Common settings I use across all my machines. Paths mirror the home directory, s
 - `.vimrc`: Vim
 - `.tmux.conf`: tmux
 - `.claude/CLAUDE.md`: global Claude Code instructions
+- `.claude/settings.json`: Claude Code settings. Claude Code rewrites this file itself, so merge these keys into the existing file instead of replacing it. `autoMode` is per machine and stays out of this repo.
+- `.claude/statusline.sh`: Claude Code status line, used by `settings.json`; needs `jq`
 - `macos.sh`: macOS preferences; run it once on a new Mac instead of copying it
 
 ## Firefox settings
@@ -52,7 +54,7 @@ Follow these steps to set up a new machine for me: first the section for its sys
 
 1. Create `~/Code` as a normal folder, where all my projects live.
 2. Use the distribution's own package manager. Claude Code is the exception: I install it myself beforehand.
-3. Install `gh`, `git`, `tig`, `tmux` and `vim`, plus a clipboard tool for tmux: `wl-clipboard` on Wayland or `xclip` on X11.
+3. Install `gh`, `git`, `jq`, `tig`, `tmux` and `vim`, plus a clipboard tool for tmux: `wl-clipboard` on Wayland or `xclip` on X11.
 
 ### Both systems
 

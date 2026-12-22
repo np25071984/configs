@@ -1,0 +1,18 @@
+{
+  "theme": "auto",
+  "model": "opus",
+  "availableModels": [
+    "sonnet",
+    "claude-opus-5-6"
+  ],
+  "statusLine": {
+    "type": "command",
+    "command": "~/.claude/statusline.sh"
+  },
+  "modelSettings": {
+    "claude-fable-5-2": {
+      "effortLevel": "high"
+    }
+  },
+  "preferredNotifChannel": "terminal_bell"
+}
