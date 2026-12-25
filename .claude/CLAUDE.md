@@ -70,3 +70,5 @@ Never start either one on its own, in the background or with a timeout, because 
 ## Code review
 
 After a /code-review run finishes, list every finding (file:line, severity, summary, failure scenario) before doing anything else. Do not apply fixes unless I passed --fix or ask for them.
+
+If there are no findings, say exactly "No issues were found." Do not qualify it, as in "No important issues were found": that sounds as if smaller issues were found and left out.
