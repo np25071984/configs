@@ -12,3 +12,7 @@ function color_my_prompt {
 color_my_prompt
 
 export IGNOREEOF=10
+
+# Default terminal editor
+export EDITOR=vim
+export VISUAL=vim
