@@ -9,7 +9,7 @@ CustomCursorColor=0,255,0
 UseCustomCursorColor=true
 
 [General]
-Name=My Kubuntu
+Name=Nikolai
 Parent=FALLBACK/
 TerminalColumns=189
 TerminalMargin=3

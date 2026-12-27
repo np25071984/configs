@@ -28,7 +28,7 @@ kwriteconfig6 --file kwinrc --group NightColor --key NightTemperature 5700
 kwriteconfig6 --file dolphinrc --group MainWindow --key MenuBar Disabled
 
 # Konsole: my profile (from this repo), fixed window size
-kwriteconfig6 --file konsolerc --group "Desktop Entry" --key DefaultProfile "My Kubuntu.profile"
+kwriteconfig6 --file konsolerc --group "Desktop Entry" --key DefaultProfile Nikolai.profile
 kwriteconfig6 --file konsolerc --group KonsoleWindow --key RememberWindowSize false
 
 # Panel: not floating

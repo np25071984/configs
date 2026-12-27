@@ -12,7 +12,7 @@ Common settings I use across all my machines. Paths mirror the home directory, s
 - `.claude/statusline.sh`: Claude Code status line, used by `settings.json`; needs `jq`
 - `macos.sh`: macOS preferences; run it once on a new Mac instead of copying it
 - `kde.sh`: KDE Plasma preferences; run it once on a new Linux machine with Plasma instead of copying it
-- `.local/share/konsole/My Kubuntu.profile`: Konsole profile, on Linux; `kde.sh` makes it the default
+- `.local/share/konsole/Nikolai.profile`: Konsole profile, on Linux; `kde.sh` makes it the default
 
 ## Firefox settings
 
