@@ -56,7 +56,7 @@ Follow these steps to set up a new machine for me: first the section for its sys
 
 1. Create `~/Projects` as a normal folder, where all my projects live.
 2. Use the distribution's own package manager. Claude Code is the exception: I install it myself beforehand.
-3. Install `gh`, `git`, `jq`, `tig`, `tmux` and `vim`, plus a clipboard tool for tmux: `wl-clipboard` on Wayland or `xclip` on X11.
+3. Install `gh`, `git`, `jq`, `libsecret-tools`, `tig`, `tmux` and `vim`, plus a clipboard tool for tmux: `wl-clipboard` on Wayland or `xclip` on X11.
 4. Install the apps:
    - Firefox from Mozilla's APT repository instead of the Snap: https://support.mozilla.org/kb/install-firefox-linux
    - Visual Studio Code from Microsoft's `.deb`: https://code.visualstudio.com/download
