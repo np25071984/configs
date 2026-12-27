@@ -52,9 +52,12 @@ I often work from a thin client: I connect over SSH to a server that has the cod
 
 ## My passwords and keys
 
-Keep my own passwords, tokens and keys in a password manager, such as the macOS keychain or the Linux keyring, and have scripts read them from there. Never put them in code, config files, command lines or this chat. This is not about a project's own secrets: those follow the project's conventions, such as `.env`.
+Keep my own passwords, tokens and keys in the system's password manager, and have scripts read them from there. Never put them in code, config files, command lines or this chat. This is not about a project's own secrets: those follow the project's conventions, such as `.env`.
 
-Before running a script that reads from the password manager, check that it is unlocked. If it is locked, or you cannot tell, ask me to unlock it first and give me the command for it.
+- macOS: the login keychain. Read with `security find-generic-password -s <service> -w`; to save, I run `security add-generic-password -s <service> -a <account> -w` and type the value at its prompt.
+- Linux: the Secret Service, which KWallet provides on KDE Plasma and GNOME Keyring on GNOME. Use `secret-tool` from `libsecret-tools`, which works with both. Read with `secret-tool lookup service <service>`; to save, I run `secret-tool store --label=<label> service <service>` and type the value at its prompt.
+
+Before running a script that reads from the password manager, check that it is unlocked. If it is locked, or you cannot tell, ask me to unlock it first and give me the command for it. On Linux, `busctl --user get-property org.freedesktop.secrets /org/freedesktop/secrets/aliases/default org.freedesktop.Secret.Collection Locked` prints `b false` when it is unlocked.
 
 ## Long-running commands
 
