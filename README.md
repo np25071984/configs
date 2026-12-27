@@ -11,6 +11,8 @@ Common settings I use across all my machines. Paths mirror the home directory, s
 - `.claude/settings.json`: Claude Code settings. Claude Code rewrites this file itself, so merge these keys into the existing file instead of replacing it. `autoMode` is per machine and stays out of this repo.
 - `.claude/statusline.sh`: Claude Code status line, used by `settings.json`; needs `jq`
 - `macos.sh`: macOS preferences; run it once on a new Mac instead of copying it
+- `kde.sh`: KDE Plasma preferences; run it once on a new Linux machine with Plasma instead of copying it
+- `.local/share/konsole/My Kubuntu.profile`: Konsole profile, on Linux; `kde.sh` makes it the default
 
 ## Firefox settings
 
@@ -55,6 +57,21 @@ Follow these steps to set up a new machine for me: first the section for its sys
 1. Create `~/Code` as a normal folder, where all my projects live.
 2. Use the distribution's own package manager. Claude Code is the exception: I install it myself beforehand.
 3. Install `gh`, `git`, `jq`, `tig`, `tmux` and `vim`, plus a clipboard tool for tmux: `wl-clipboard` on Wayland or `xclip` on X11.
+4. Install the apps:
+   - Firefox from Mozilla's APT repository instead of the Snap: https://support.mozilla.org/kb/install-firefox-linux
+   - Visual Studio Code from Microsoft's `.deb`: https://code.visualstudio.com/download
+   - Telegram from https://desktop.telegram.org, unpacked to `/opt/telegram`
+5. If the desktop is KDE Plasma, run `kde.sh`, then set up the rest by hand:
+   - Touchpad: in System Settings > Mouse & Touchpad, right-click by pressing anywhere with two fingers.
+   - Tiling: on each desktop, press Meta+T and make three columns of 25%, 50% and 25%, with padding 4.
+   - Panel, at the bottom, left to right: Application Launcher, Pager, Margins Separator, Task Manager with no pinned apps, System Tray, Digital Clock without the date. In the System Tray, add Weather and hide Telegram.
+6. Set up the desktop widgets on KDE Plasma. Three are mine: install them from Add Widgets > Get New Widgets, or, if one is not in the KDE Store, clone its repo and run `kpackagetool6 --type Plasma/Applet --install <folder with metadata.json>`.
+   - Left, top to bottom:
+     - Analog World Clock (https://github.com/np25071984/analog-world-clock): Moscow, Novokuznetsk and Sydney, without digital time or seconds
+     - Exchange Rates (https://github.com/np25071984/rates-widget): default settings
+     - GitHub Repo Stats (https://github.com/np25071984/github-repo-stats): refresh every 6 hours, with the repo list copied from a machine that is already set up
+   - Top right: Weather, my location
+   - Bottom right: Sticky Note
 
 ### Both systems
 
