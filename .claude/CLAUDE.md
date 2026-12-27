@@ -33,7 +33,7 @@ One fact, one home: write each fact in exactly one place and link to it from any
 
 ## Shared settings
 
-I use the same settings on all my machines. They live in https://github.com/np25071984/configs, normally cloned to `~/Code/configs`; its README says what each file is and how to install it.
+I use the same settings on all my machines. They live in https://github.com/np25071984/configs, normally cloned to `~/Projects/configs`; its README says what each file is and how to install it.
 
 - When you permanently change a setting on one machine (this file, a shell, Git, Vim, macOS or KDE setting, an installed app or tool), make the same change in that repo and commit it. Ask me before pushing.
 - Leave out temporary changes, settings that only make sense on one machine or for one project, and defaults.
