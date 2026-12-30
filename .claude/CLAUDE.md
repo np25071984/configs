@@ -47,6 +47,7 @@ I often work from a thin client: I connect over SSH to a server that has the cod
 - I cannot see the server's screen. Do not use `open` or start apps there for me to look at; give me a URL or show the result in the terminal.
 - The browser you control may be Chrome on my thin client, so that I can watch. There, `localhost` is the thin client, not the server. Before testing a local dev server, make sure the port is forwarded, or give me the command to run on the thin client: `ssh -N -L <port>:localhost:<port> <server>`.
 - Do not expose a dev server to the whole network to get around this.
+- In commands for me to run on the thin client, use the server's SSH host name as I know it, never its raw IP address. If you don't know the name, ask me once and remember it.
 - The server's clipboard and file paths do not exist on my side. Print the text I need to copy.
 - I cannot see password prompts, neither dialogs on the server's screen nor prompts inside your commands, so never wait for one. Use options that fail instead of asking, such as `sudo -n` and `ssh -o BatchMode=yes`. When a password is needed, give me the command to run in another pane of the same tmux session, and wait until I say it is done.
 
